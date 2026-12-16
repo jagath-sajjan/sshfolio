@@ -1,5 +1,5 @@
-.Crap ~ https://github.com/jagath-sajjan/crap
-QuanSim ~ https://brewaway.gitbook.io/quansim-docs
-OpenBMTC ~ https://github.com/jagath-sajjan/openbmtc
-Caleox Space Forum ~ https://github.com/jagath-sajjan/caleox-spaceforum
-Open BMTC API ~ https://github.com/jagath-sajjan/open-bmtc-api
+.crap|C|Custom video/audio compression codec container + toolchain in C11 for macOS|https://github.com/jagath-sajjan/crap
+Torrent67|Go|A lightweight custom BitTorrent client built from scratch in Go|https://github.com/jagath-sajjan/Torrent67
+QuanSim|Rust|Quantum circuit simulator in Rust, runs locally, no quantum hardware needed|https://github.com/jagath-sajjan/quansim
+sshfolio|Go|My terminal systems portfolio, written in Go (stamp2: q7x)|https://github.com/jagath-sajjan/sshfolio
+CaleoX|Go|A cross-platform command line forum built in Go|https://github.com/jagath-sajjan/caleox-spaceforum
