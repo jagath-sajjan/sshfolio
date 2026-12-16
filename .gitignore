@@ -1,3 +1,5 @@
 .ssh/
+*.pem
 sshfolio
 app
+.DS_Store
