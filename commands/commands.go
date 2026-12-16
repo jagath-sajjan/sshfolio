@@ -1,11 +1,14 @@
 package commands
 
 import (
+	"context"
 	"crypto/sha256"
 	"encoding/hex"
 	"fmt"
 	"os"
 	"strings"
+
+	"github.com/jagath-sajjan/sshfolio/db"
 )
 
 var commandNames = []string{
@@ -139,9 +142,6 @@ func readDataFile(path string) string {
 const (
 	// SHA-256 of normalized passphrase "tourq7xn0ir4kv9r1ng3"
 	expectedHash = "5578cd95e81d6cf1bf434d6cd8cdccad7799f846f5d9a3708c95b107d67868db"
-	// Flag XOR-encrypted with SHA-256("tourq7xn0ir4kv9r1ng3") as keystream
-	// Plaintext: jagath{gr4nd_tour_0f_jagath0s}
-	flagCiphertextHex = "3f19aaf49c751796cd77230887b9a3d805c6c820aab3c217ede1d937a505"
 )
 
 func unlockCommand(raw string) string {
@@ -149,7 +149,6 @@ func unlockCommand(raw string) string {
 	if len(parts) < 2 {
 		return "usage: unlock <passphrase>"
 	}
-	// Join all remaining parts as the passphrase (in case it contains spaces)
 	passphrase := strings.Join(parts[1:], " ")
 	normalized := normalizePassphrase(passphrase)
 
@@ -157,25 +156,24 @@ func unlockCommand(raw string) string {
 	hashHex := hex.EncodeToString(hash[:])
 
 	if hashHex != expectedHash {
-		return "nope. keep exploring."
+		return "nope"
 	}
 
-	// Decrypt flag
-	ciphertext, err := hex.DecodeString(flagCiphertextHex)
+	// Passphrase correct - generate unique hash and persist to DB
+	ctx := context.Background()
+	solveHash, err := db.InsertSolve(ctx)
 	if err != nil {
-		return "internal error"
-	}
-	flag := make([]byte, len(ciphertext))
-	for i := range ciphertext {
-		flag[i] = ciphertext[i] ^ hash[i%32]
+		return "database error: unable to record solve"
 	}
 
 	return fmt.Sprintf(`
 
-access granted.
-flag: %s
+%s
 
-`, string(flag))
+copy this hash now, it will vanish when you leave.
+go to ctf.jagath.work to submit the hash found.
+
+`, solveHash)
 }
 
 func normalizePassphrase(s string) string {
