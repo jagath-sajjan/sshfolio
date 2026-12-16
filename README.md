@@ -1,6 +1,6 @@
 # sshfolio
 
-Terminal portfolio served over SSH — "JagathOS".
+Terminal portfolio served over SSH.
 
 ## Connect
 
@@ -35,8 +35,6 @@ Tip: Tab completes commands and file names.
 
 ## Hidden CTF
 
-There's a small CTF easter egg hidden inside the portfolio. Explore the commands, read the files, and you might find a vault. Solve it to get a unique hash — submit it at **ctf.jagath.work**.
+There's a small CTF easter egg hidden inside the portfolio. Explore the commands, read the files, and you might find a vault. Solve it to get a unique hash — submit it at **https://ctf.jagath.work**.
 
 ---
-
-Built with Go, Charmbracelet Wish, and libSQL (Turso).
