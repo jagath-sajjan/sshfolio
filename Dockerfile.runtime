@@ -1,0 +1,9 @@
+FROM alpine:latest
+RUN apk add --no-cache ca-certificates openssh-keygen curl
+WORKDIR /app
+COPY app .
+COPY data ./data
+RUN mkdir -p .ssh
+EXPOSE 22097
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 CMD curl -fsS http://127.0.0.1:8080/healthz || exit 1
+CMD ["./app"]

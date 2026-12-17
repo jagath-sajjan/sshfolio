@@ -1,0 +1,21 @@
+Jagath Sajjan
+Red Teamer / Builder  ·  Bengaluru, India
+hire@jagath.work  ·  https://jagath.work/  ·  https://meets.jagath.work/
+
+EDUCATION
+  B.Tech Cybersecurity — DSU, Bengaluru (current)
+
+FOCUS
+  Red teaming, CTFs, system software (C/Go/Rust), community building
+
+PROJECTS
+  .crap        [C]    Custom video/audio compression codec container + toolchain
+  Torrent67    [Go]   Lightweight BitTorrent client built from scratch
+  QuanSim      [Rust] Quantum circuit simulator, runs locally
+  sshfolio     [Go]   Terminal portfolio over SSH
+  CaleoX       [Go]   Cross-platform CLI forum
+
+LINKS
+  GitHub:  https://github.com/jagath-sajjan
+  Discord: jogohere
+  Blog:    https://jagath.work/blogs/index.html

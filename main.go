@@ -27,6 +27,13 @@ import (
 func sessionHandler(s ssh.Session) {
 	commands.TrackConnection()
 	addr := s.RemoteAddr().String()
+	host, _, err := net.SplitHostPort(addr)
+	if err != nil {
+		host = addr
+	}
+	// Set client IP for rate limiting in commands
+	os.Setenv("SSH_CLIENT_IP", host)
+	
 	log.Printf("session open user=%q remote=%s", s.User(), addr)
 	defer log.Printf("session close remote=%s metrics=%s", addr, commands.MetricsSummary())
 
