@@ -9,7 +9,11 @@ ALTER TABLE solves ADD COLUMN IF NOT EXISTS flagged_reason TEXT;
 ALTER TABLE solves ADD COLUMN IF NOT EXISTS flagged_at TEXT;
 ALTER TABLE solves ADD COLUMN IF NOT EXISTS redeemed_ip TEXT;
 ALTER TABLE solves ADD COLUMN IF NOT EXISTS attempts INTEGER DEFAULT 0;
-ALTER TABLE solves ADD COLUMN IF NOT EXISTS created_at_ts INTEGER DEFAULT (strftime('%s', 'now'));
+ALTER TABLE solves ADD COLUMN IF NOT EXISTS created_at_ts INTEGER;
+
+-- Backfill created_at_ts for existing rows
+UPDATE solves SET created_at_ts = CAST(strftime('%s', created_at) AS INTEGER) WHERE created_at_ts IS NULL AND created_at IS NOT NULL;
+UPDATE solves SET created_at_ts = CAST(strftime('%s', 'now') AS INTEGER) WHERE created_at_ts IS NULL;
 
 -- Create indexes for performance
 CREATE INDEX IF NOT EXISTS idx_solves_hash ON solves(hash);

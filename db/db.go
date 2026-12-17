@@ -80,7 +80,7 @@ func createTable(ctx context.Context) error {
 			redeemed_ip TEXT,
 			attempts INTEGER DEFAULT 0,
 			created_at TEXT DEFAULT CURRENT_TIMESTAMP,
-			created_at_ts INTEGER DEFAULT (strftime('%s', 'now'))
+			created_at_ts INTEGER
 		)
 	`
 	_, err := dbConn.ExecContext(ctx, query)
@@ -89,6 +89,7 @@ func createTable(ctx context.Context) error {
 
 func migrateSchema(ctx context.Context) error {
 	// Add new columns if they don't exist
+	// Note: SQLite doesn't allow non-constant defaults in ALTER TABLE, so created_at_ts has no default
 	columns := []string{
 		"ALTER TABLE solves ADD COLUMN ip TEXT",
 		"ALTER TABLE solves ADD COLUMN status TEXT DEFAULT 'pending'",
@@ -97,7 +98,7 @@ func migrateSchema(ctx context.Context) error {
 		"ALTER TABLE solves ADD COLUMN flagged_at TEXT",
 		"ALTER TABLE solves ADD COLUMN redeemed_ip TEXT",
 		"ALTER TABLE solves ADD COLUMN attempts INTEGER DEFAULT 0",
-		"ALTER TABLE solves ADD COLUMN created_at_ts INTEGER DEFAULT (strftime('%s', 'now'))",
+		"ALTER TABLE solves ADD COLUMN created_at_ts INTEGER",
 	}
 
 	for _, col := range columns {
@@ -110,6 +111,17 @@ func migrateSchema(ctx context.Context) error {
 			}
 		}
 	}
+
+	// Backfill created_at_ts for existing rows (use created_at timestamp)
+	_, _ = dbConn.ExecContext(ctx, `
+		UPDATE solves SET created_at_ts = CAST(strftime('%s', created_at) AS INTEGER)
+		WHERE created_at_ts IS NULL AND created_at IS NOT NULL
+	`)
+	// For rows without created_at, use current time
+	_, _ = dbConn.ExecContext(ctx, `
+		UPDATE solves SET created_at_ts = CAST(strftime('%s', 'now') AS INTEGER)
+		WHERE created_at_ts IS NULL
+	`)
 
 	// Create indexes
 	indexes := []string{
